@@ -350,7 +350,7 @@
         secCriteriaTitle: isAr ? "مصفوفة معايير الأداء الوظيفي والشواهد (رتبة معلم ممارس — 100%)" : "Job Performance Standards & Evidence Matrix (Practitioner Teacher — 100%)",
         secCriteriaBadge: isAr ? "توثيق واقعي ومحدث" : "Verified & Updated"
       };
-
+renderCriteria();
       Object.entries(map).forEach(([id, txt]) => {
         const el = document.getElementById(id);
         if (el) el.textContent = txt;
