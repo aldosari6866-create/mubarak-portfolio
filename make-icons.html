@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>توليد أيقونة ملف الإنجاز — أ. مبارك آل مطلقة</title>
+  <style>
+    body { background:#060b19; color:#fff; font-family:sans-serif; text-align:center; padding:30px 15px; }
+    canvas { width:220px; height:220px; border-radius:42px; box-shadow:0 12px 35px rgba(212,175,55,0.45); margin:20px 0; }
+    .btn { display:inline-block; padding:15px 30px; background:linear-gradient(135deg,#f5d061,#b8860b); color:#060b19; font-weight:bold; border-radius:14px; text-decoration:none; font-size:18px; }
+  </style>
+</head>
+<body>
+  <h2>أيقونة ملف الإنجاز المهني (512×512)</h2>
+  <canvas id="c" width="512" height="512"></canvas><br>
+  <a id="dl" download="icon.png" class="btn">⬇️ حفظ الأيقونة باسم icon.png</a>
+
+  <script>
+    const c = document.getElementById('c');
+    const ctx = c.getContext('2d');
+
+    const bg = ctx.createLinearGradient(0, 0, 512, 512);
+    bg.addColorStop(0, '#0f1c3f');
+    bg.addColorStop(1, '#050914');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 512, 512);
+
+    const gold = ctx.createLinearGradient(0, 0, 512, 512);
+    gold.addColorStop(0, '#ffe28a');
+    gold.addColorStop(0.5, '#d4af37');
+    gold.addColorStop(1, '#996515');
+
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 18;
+    ctx.strokeRect(28, 28, 456, 456);
+    ctx.lineWidth = 4;
+    ctx.strokeRect(48, 48, 416, 416);
+
+    ctx.fillStyle = gold;
+    ctx.font = 'bold 240px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('M', 256, 245);
+
+    ctx.font = 'bold 32px sans-serif';
+    ctx.fillText('PORTFOLIO', 256, 405);
+
+    document.getElementById('dl').href = c.toDataURL('image/png');
+  </script>
+</body>
+</html>
