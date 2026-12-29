@@ -131,6 +131,7 @@
       .evidence-box { background: #F8FAFC !important; border: 1px dashed #94A3B8 !important; color: #0F172A !important; }
     }
   </style>
+ <link rel="manifest" href="manifest.json" /> 
 </head>
 <body>
   <canvas id="portfolioCosmos"></canvas>
@@ -462,5 +463,6 @@
     }
     drawBg();
   </script>
+ <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script> 
 </body>
 </html>
