@@ -326,31 +326,37 @@
       `).join("");
     }
 
-    window.togglePortfolioLang = function () {
+        window.togglePortfolioLang = function () {
       lang = lang === "ar" ? "en" : "ar";
       const isAr = lang === "ar";
       document.documentElement.lang = lang;
       document.documentElement.dir = isAr ? "rtl" : "ltr";
-      document.getElementById("navBrand").textContent = isAr ? "ملف الإنجاز المهني — تعليم عسير" : "Professional Portfolio — Asir Education";
-      document.getElementById("navPrint").textContent = isAr ? "طباعة الغلاف والملف (PDF)" : "Print Cover & Portfolio (PDF)";
-      document.getElementById("navLang").textContent = isAr ? "English" : "العربية";
-      document.getElementById("hdrMin").textContent = isAr ? "المملكة العربية السعودية — وزارة التعليم" : "Kingdom of Saudi Arabia — Ministry of Education";
-      document.getElementById("hdrDir").textContent = isAr ? "الإدارة العامة للتعليم بمنطقة عسير" : "General Directorate of Education in Asir";
-      document.getElementById("hdrSch").textContent = isAr ? "ثانوية دار العلوم" : "Dar Al-Ulum Secondary School";
-      document.getElementById("hdrYear").textContent = isAr ? "العام الدراسي 2026 – 2027م" : "Academic Year 2026 – 2027";
-      document.getElementById("coverTitle").textContent = isAr ? "ملف الإنجاز والأداء المهني" : "Professional Achievement & Performance Portfolio";
-      document.getElementById("coverName").textContent = isAr ? "إعداد: أ. مبارك آل مطلقة" : "Prepared by: Tr. Mubarak Almutlakah";
-      document.getElementById("coverRole").textContent = isAr ? "معلم ممارس — تخصص اللغة الإنجليزية | مبتكر منصات تعليمية وتطبيقات ذكاء اصطناعي" : "Practitioner Teacher — English Language | EdTech & AI Innovator";
-      document.getElementById("kingTitle").textContent = isAr ? "خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود — حفظه الله" : "Custodian of the Two Holy Mosques King Salman bin Abdulaziz Al Saud";
-      document.getElementById("kingQuote").textContent = isAr ? "«إن التعليم ركيزة أساسية تتحقق بها تطلعات شعوب أمتنا نحو التقدم والازدهار والتنمية والرقي الحضاري في المعارف والعلوم النافعة، والشباب هم أمل الأمة وعدة المستقبل.»" : "“Education is a fundamental pillar through which the aspirations of our nation towards progress, prosperity, development, and civilizational advancement are achieved, and youth are the hope of the nation and the asset of the future.”";
-      document.getElementById("crownTitle").textContent = isAr ? "صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز ولي العهد — حفظه الله" : "HRH Crown Prince Mohammed bin Salman bin Abdulaziz Al Saud";
-      document.getElementById("crownQuote").textContent = isAr ? "«طموحنا أن نبني وطناً أكثر ازدهاراً يجد فيه كل مواطن ما يتمناه، فمستقبل وطننا الذي نبنيه معاً لن نقبل إلا أن نجعله في مقدمة دول العالم، بالتعليم والتأهيل.»" : "“Our ambition is to build a more prosperous nation in which every citizen finds what they wish for; the future of our nation that we build together, we will only accept making it at the forefront of the world’s nations, through education and qualification.”";
-      document.getElementById("secCriteriaTitle").textContent = isAr ? "مصفوفة معايير الأداء الوظيفي والشواهد (رتبة معلم ممارس — 100%)" : "Job Performance Standards & Evidence Matrix (Practitioner Teacher — 100%)";
-      document.getElementById("secCriteriaBadge").textContent = isAr ? "توثيق واقعي ومحدث" : "Verified & Updated";
+
+      const map = {
+        navBrand: isAr ? "ملف الإنجاز المهني — تعليم عسير" : "Professional Portfolio — Asir Education",
+        navPrint: isAr ? "طباعة الغلاف والملف (PDF)" : "Print Cover & Portfolio (PDF)",
+        navLang: isAr ? "English" : "العربية",
+        hdrMin: isAr ? "المملكة العربية السعودية — وزارة التعليم" : "Kingdom of Saudi Arabia — Ministry of Education",
+        hdrDir: isAr ? "الإدارة العامة للتعليم بمنطقة عسير" : "General Directorate of Education in Asir",
+        hdrSch: isAr ? "ثانوية دار العلوم" : "Dar Al-Ulum Secondary School",
+        hdrYear: isAr ? "العام الدراسي 2026 – 2027م" : "Academic Year 2026 – 2027",
+        coverTitle: isAr ? "ملف الإنجاز والأداء المهني" : "Professional Achievement & Performance Portfolio",
+        coverName: isAr ? "إعداد: أ. مبارك آل مطلقة" : "Prepared by: Tr. Mubarak Almutlakah",
+        coverRole: isAr ? "معلم ممارس — تخصص اللغة الإنجليزية | مبتكر منصات تعليمية وتطبيقات ذكاء اصطناعي" : "Practitioner Teacher — English Language | EdTech & AI Innovator",
+        kingTitle: isAr ? "خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود — حفظه الله" : "Custodian of the Two Holy Mosques King Salman bin Abdulaziz Al Saud",
+        kingQuote: isAr ? "«إن التعليم ركيزة أساسية تتحقق بها تطلعات شعوب أمتنا نحو التقدم والازدهار والتنمية والرقي الحضاري في المعارف والعلوم النافعة، والشباب هم أمل الأمة وعدة المستقبل.»" : "“Education is a fundamental pillar through which the aspirations of our nation towards progress, prosperity, and civilizational advancement are achieved, and youth are the hope of the nation and the asset of the future.”",
+        crownTitle: isAr ? "صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز ولي العهد — حفظه الله" : "HRH Crown Prince Mohammed bin Salman bin Abdulaziz Al Saud",
+        crownQuote: isAr ? "«طموحنا أن نبني وطناً أكثر ازدهاراً يجد فيه كل مواطن ما يتمناه، فمستقبل وطننا الذي نبنيه معاً لن نقبل إلا أن نجعله في مقدمة دول العالم، بالتعليم والتأهيل.»" : "“Our ambition is to build a more prosperous nation in which every citizen finds what they wish for; the future of our nation that we build together, we will only accept making it at the forefront of the world’s nations, through education and qualification.”",
+        secCriteriaTitle: isAr ? "مصفوفة معايير الأداء الوظيفي والشواهد (رتبة معلم ممارس — 100%)" : "Job Performance Standards & Evidence Matrix (Practitioner Teacher — 100%)",
+        secCriteriaBadge: isAr ? "توثيق واقعي ومحدث" : "Verified & Updated"
+      };
+
+      Object.entries(map).forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      });
       renderCriteria();
     };
-
-    renderCriteria();
 
     const canvas = document.getElementById("portfolioCosmos");
     const ctx = canvas.getContext("2d");
