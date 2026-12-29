@@ -1,13 +1,19 @@
 {
-  "name": "ملف الإنجاز المهني — أ. مبارك آل مطلقة",
+  "name": "ملف الإنجاز والأداء المهني — أ. مبارك آل مطلقة",
   "short_name": "ملف الإنجاز",
-  "start_url": "./",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#070E24",
+  "background_color": "#060b19",
+  "theme_color": "#060b19",
   "icons": [
     {
-      "src": "https://flaticon.com",
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
