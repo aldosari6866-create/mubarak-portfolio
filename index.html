@@ -202,15 +202,15 @@
     <section id="criteriaContainer" class="criteria-grid"></section>
   </main>
   <script>
-    const CRITERIA_DATA = [
+        const CRITERIA_DATA = [
       {
-        num: "01", weight: "10%", status: "pending",
+        num: "01", weight: "10%", status: "ready",
         arTitle: "أداء الواجبات الوظيفية",
         enTitle: "Performing Job Duties",
         arDesc: "الالتزام بأخلاقيات المهنة، الانضباط الوظيفي، وتنفيذ المهام المدرسية بمسؤولية.",
         enDesc: "Adhering to professional ethics, attendance discipline, and school responsibilities.",
-        arEv: "قيد التوثيق: بيان الانتظام الوظيفي، الجدول المدرسي، وحصص الانتظار والمناوبة.",
-        enEv: "Pending: Attendance record, teaching schedule, and supervision duties."
+        arEv: "موثق: بيان الانتظام الوظيفي، الجدول المدرسي المعتمد، سجل حصص الانتظار والمناوبة، والمشاركة في اللجان المدرسية.",
+        enEv: "Verified: Attendance discipline record, approved teaching schedule, supervision/standby logs, and school committees."
       },
       {
         num: "02", weight: "10%", status: "ready",
@@ -218,17 +218,17 @@
         enTitle: "Professional Learning Community",
         arDesc: "تبادل الخبرات التربوية، نشر الممارسات المبتكرة، والتطوير المهني المستمر.",
         enDesc: "Sharing educational practices, publishing innovations, and continuous development.",
-        arEv: "موثق: نشر الإنتاج المعرفي والتقني عبر منصات التوثيق الأكاديمي (ORCID & Zenodo DOI) + الدورات التدريبية.",
-        enEv: "Verified: Academic & EdTech publications (ORCID & Zenodo DOI) + training certificates."
+        arEv: "موثق: نشر الإنتاج العلمي والتقني (ORCID & Zenodo DOI)، تقديم ورشتين للمعلمين وورشة للطلاب، وحضور الورش التطويرية مع خطة ورش الفصل الثاني.",
+        enEv: "Verified: Academic/EdTech publications (ORCID & Zenodo DOI), delivering 2 teacher workshops & 1 student workshop, and attending PD sessions."
       },
       {
-        num: "03", weight: "10%", status: "pending",
+        num: "03", weight: "10%", status: "ready",
         arTitle: "التفاعل مع أولياء الأمور",
         enTitle: "Engaging with Parents",
         arDesc: "بناء شراكة فاعلة مع الأسرة لمتابعة التقدم الدراسي والسلوكي للطلاب.",
         enDesc: "Building effective partnerships with families to track student progress.",
-        arEv: "قيد التوثيق: سجل التواصل مع أولياء الأمور، إشعارات المستوى، ومحاضر اللقاءات.",
-        enEv: "Pending: Parent communication log, progress notices, and meeting minutes."
+        arEv: "موثق: التواصل الفعّال عبر قنوات المدرسة الرسمية ومجموعات المتابعة (واتساب) لإرسال إشعارات المستوى ومتابعة تقدم الطلاب.",
+        enEv: "Verified: Active communication via official school channels and WhatsApp follow-up groups to share student progress reports."
       },
       {
         num: "04", weight: "10%", status: "ready",
@@ -245,8 +245,8 @@
         enTitle: "Improving Learner Outcomes",
         arDesc: "تصميم برامج علاجية وإثرائية لرفع مستوى التحصيل الدراسي والمهاري.",
         enDesc: "Designing remedial and enrichment programs to elevate student achievement.",
-        arEv: "موثق: مسارات المعالجة الذكية والاختبارات القبلية والبعدية لقياس أثر التعلم.",
-        enEv: "Verified: Smart remedial tracks and pre/post assessments measuring learning impact."
+        arEv: "موثق: تطبيق مسارات المعالجة الذكية والاختبارات القبلية والبعدية، مما أثمر تحسناً مباشراً وملموساً في مستويات الطلاب.",
+        enEv: "Verified: Implementing smart remedial tracks and pre/post assessments resulting in direct, measurable student improvement."
       },
       {
         num: "06", weight: "10%", status: "ready",
