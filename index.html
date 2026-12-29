@@ -144,15 +144,13 @@
       <div class="dock-actions">
         <button type="button" class="pill-btn print-btn" onclick="window.print()">
           <span>🖨️</span>
-          <span id="navPrint">طباعة الغلاف والملف (PDF)</span>
+          <span id="navPrint" style="white-space:nowrap;">طباعة PDF</span>
         </button>
         <button type="button" class="pill-btn" onclick="togglePortfolioLang()">
-          <span id="navPrint">طباعة PDF</span>
+          <span id="navLang">English</span>
           <span>🌐</span>
         </button>
       </div>
-    </header>
-  </div>
 
   <main class="container">
     <section class="cover-sheet">
@@ -415,8 +413,7 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = isAr ? "rtl" : "ltr";
 
-      const map = {
-        navBrand: isAr       const map = {
+       const map = {
         navBrand: isAr ? "ملف الإنجاز المهني — تعليم عسير" : "Professional Portfolio — Asir Education",
         navPrint: isAr ? "طباعة PDF" : "Print PDF",
         navLang: isAr ? "English" : "العربية",
