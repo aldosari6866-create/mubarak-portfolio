@@ -146,7 +146,7 @@
           <span id="navPrint">طباعة الغلاف والملف (PDF)</span>
         </button>
         <button type="button" class="pill-btn" onclick="togglePortfolioLang()">
-          <span id="navLang">English</span>
+          <span id="navPrint">طباعة PDF</span>
           <span>🌐</span>
         </button>
       </div>
@@ -333,8 +333,9 @@
       document.documentElement.dir = isAr ? "rtl" : "ltr";
 
       const map = {
+        navBrand: isAr       const map = {
         navBrand: isAr ? "ملف الإنجاز المهني — تعليم عسير" : "Professional Portfolio — Asir Education",
-        navPrint: isAr ? "طباعة الغلاف والملف (PDF)" : "Print Cover & Portfolio (PDF)",
+        navPrint: isAr ? "طباعة PDF" : "Print PDF",
         navLang: isAr ? "English" : "العربية",
         hdrMin: isAr ? "المملكة العربية السعودية — وزارة التعليم" : "Kingdom of Saudi Arabia — Ministry of Education",
         hdrDir: isAr ? "الإدارة العامة للتعليم بمنطقة عسير" : "General Directorate of Education in Asir",
@@ -350,13 +351,15 @@
         secCriteriaTitle: isAr ? "مصفوفة معايير الأداء الوظيفي والشواهد (رتبة معلم ممارس — 100%)" : "Job Performance Standards & Evidence Matrix (Practitioner Teacher — 100%)",
         secCriteriaBadge: isAr ? "توثيق واقعي ومحدث" : "Verified & Updated"
       };
-renderCriteria();
+
       Object.entries(map).forEach(([id, txt]) => {
         const el = document.getElementById(id);
         if (el) el.textContent = txt;
       });
       renderCriteria();
     };
+
+    renderCriteria();
 
     const canvas = document.getElementById("portfolioCosmos");
     const ctx = canvas.getContext("2d");
