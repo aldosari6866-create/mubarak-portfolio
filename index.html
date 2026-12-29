@@ -395,8 +395,7 @@
         const transferText = isAr ? (custom.arTransfer || c.arTransfer || "") : (custom.enTransfer || c.enTransfer || "");
         const evUrl = custom.url || c.defaultUrl || "";
         const imgs = [...(c.defaultImgs || []), ...(custom.imgs || (custom.img ? [custom.img] : []))];
-        const qrSrc = evUrl ? `https://qrserver.com{encodeURIComponent(evUrl)}` : "";
-
+         const qrSrc = evUrl ? ("https://" + "quickchart.io/qr?size=120&text=" + encodeURIComponent(evUrl)) : "";
         return `
         <article class="criterion-card">
           <div class="crit-top">
@@ -430,7 +429,7 @@
             ${evUrl ? `
             <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 8px; border-radius:8px; background:rgba(15,23,42,0.5); border:1px solid rgba(56,189,248,0.25);">
               <a href="${evUrl}" target="_blank" rel="noopener" style="color:#38BDF8; font-size:11.5px; font-weight:800; text-decoration:underline;">🔗 ${isAr ? "معاينة رابط الشاهد الحي" : "View Live Evidence Link"}</a>
-              <img src="${qrSrc}" alt="QR" style="width:48px; height:48px; border-radius:6px; background:#fff; padding:2px;" title="QR للتحقق السريع عند الطباعة" />
+             <img src="${qrSrc}" alt="QR" onerror="this.style.display='none'" style="width:48px; height:48px; border-radius:6px; background:#fff; padding:2px;" title="QR للتحقق السريع عند الطباعة" />
             </div>` : ""}
             ${imgs.length ? `<div style="margin-top:8px; display:grid; grid-template-columns:repeat(auto-fill, minmax(115px, 1fr)); gap:6px;">${imgs.map(src => `<img src="${src}" alt="Evidence" onerror="this.style.display='none'" onclick="window.open(this.src,'_blank')" style="width:100%; height:115px; object-fit:cover; border-radius:10px; border:1px solid rgba(250,204,21,0.45); cursor:zoom-in;" />`).join("")}</div>` : ""}
           </div>
