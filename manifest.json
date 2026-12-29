@@ -1,0 +1,15 @@
+{
+  "name": "ملف الإنجاز المهني — أ. مبارك آل مطلقة",
+  "short_name": "ملف الإنجاز",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#070E24",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
