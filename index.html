@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف الإنجاز المهني | أ. مبارك آل مطلقة — تعليم عسير</title>
+  <style>
+    :root {
+      --bg-obsidian: #020617;
+      --bg-royal: #070E24;
+      --bg-glow: #0F1D42;
+      --gold-light: #FACC15;
+      --gold-soft: #FEF9C3;
+      --glass-card: rgba(10, 18, 42, 0.62);
+      --border-gold: rgba(250, 204, 21, 0.45);
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at 50% 20%, var(--bg-glow) 0%, var(--bg-royal) 55%, var(--bg-obsidian) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 60px;
+    }
+    canvas#portfolioCosmos {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;
+    }
+    .top-dock-wrap { position: sticky; top: 0; z-index: 50; padding: 10px 12px; display: flex; justify-content: center; }
+    .top-dock {
+      width: 100%; max-width: 980px; padding: 8px 16px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(10,18,42,0.75));
+      border: 1px solid var(--border-gold); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .m-crest {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, #FEF08A, var(--gold-light), #CA8A04);
+      color: #020617; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-txt { font-size: 12.5px; font-weight: 800; color: #FFFFFF; }
+    .dock-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.45);
+      background: rgba(15,23,42,0.65); color: #FEF9C3; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .pill-btn.print-btn { background: linear-gradient(135deg, rgba(250,204,21,0.28), rgba(10,18,42,0.75)); }
+    .container {
+      position: relative; z-index: 5; max-width: 980px; margin: 12px auto 0; padding: 0 14px;
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .cover-sheet {
+      border-radius: 28px; padding: 26px 22px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(10,18,42,0.72), rgba(250,204,21,0.08));
+      border: 1.5px solid rgba(250,204,21,0.6); backdrop-filter: blur(12px);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.65);
+    }
+    .official-header-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid rgba(250,204,21,0.28);
+      font-size: 12px; color: var(--gold-soft);
+    }
+    .header-meta-group { display: flex; flex-direction: column; gap: 3px; }
+    .header-meta-group strong { color: #FFFFFF; font-size: 13px; }
+    .year-pill {
+      padding: 5px 14px; border-radius: 999px; background: rgba(16,185,129,0.16);
+      border: 1px solid rgba(16,185,129,0.5); color: #6EE7B7; font-weight: 800; font-size: 11.5px;
+    }
+    .cover-center { text-align: center; margin-bottom: 22px; }
+    .diamond-crest {
+      width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 16px; transform: rotate(45deg);
+      border: 1.5px solid #FFFFFF; background: rgba(255,255,255,0.14);
+      box-shadow: 0 0 26px rgba(255,255,255,0.65); display: flex; align-items: center; justify-content: center;
+    }
+    .diamond-crest span { transform: rotate(-45deg); font-size: 20px; color: #FFFFFF; }
+    .portfolio-main-title { font-size: 28px; font-weight: 900; color: #FFFFFF; margin-bottom: 6px; }
+    .teacher-identity { font-size: 17px; font-weight: 800; color: var(--gold-light); margin-bottom: 4px; }
+    .teacher-rank-sub { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+    .royal-quotes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 18px; }
+    .royal-quote-card {
+      padding: 16px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(2,6,23,0.68), rgba(250,204,21,0.1));
+      border: 1px solid rgba(250,204,21,0.45); display: flex; flex-direction: column; gap: 10px;
+    }
+    .royal-leader-head { display: flex; align-items: center; gap: 10px; }
+    .royal-medallion {
+      width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #FEF08A, #CA8A04);
+      border: 2px solid #FFFFFF; color: #020617; font-size: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .royal-leader-title { font-size: 12.5px; font-weight: 800; color: #FEF9C3; line-height: 1.35; }
+    .royal-quote-text { font-size: 12.5px; line-height: 1.75; color: #F1F5F9; font-style: italic; border-right: 2.5px solid var(--gold-light); padding-right: 10px; }
+    .section-heading {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 10px 16px; border-radius: 16px; background: rgba(10,18,42,0.65); border: 1px solid var(--border-gold);
+    }
+    .section-heading h2 { font-size: 16px; font-weight: 900; color: var(--gold-light); }
+    .criteria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .criterion-card {
+      border-radius: 22px; padding: 18px; background: var(--glass-card); border: 1px solid rgba(250,204,21,0.35);
+      backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 10px;
+    }
+    .crit-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .crit-num { padding: 3px 10px; border-radius: 999px; background: rgba(250,204,21,0.18); color: var(--gold-light); font-size: 11px; font-weight: 900; }
+    .crit-weight { padding: 3px 10px; border-radius: 999px; background: rgba(56,189,248,0.16); color: #7DD3FC; font-size: 11px; font-weight: 800; }
+    .crit-title { font-size: 15px; font-weight: 900; color: #FFFFFF; }
+    .crit-desc { font-size: 12.5px; line-height: 1.65; color: var(--text-muted); }
+    .evidence-box { padding: 10px 12px; border-radius: 12px; background: rgba(2,6,23,0.65); border: 1px dashed rgba(250,204,21,0.4); font-size: 12px; line-height: 1.6; color: #FEF9C3; }
+    .evidence-status { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
+    .status-ready { background: rgba(16,185,129,0.2); color: #6EE7B7; }
+    .status-pending { background: rgba(245,158,11,0.2); color: #FCD34D; }
+    @media print {
+      body { background: #FFFFFF !important; color: #0F172A !important; padding: 0 !important; }
+      canvas#portfolioCosmos, .top-dock-wrap { display: none !important; }
+      .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .cover-sheet { background: #FFFFFF !important; border: 2px solid #B45309 !important; box-shadow: none !important; page-break-after: always; }
+      .official-header-bar { border-bottom: 2px solid #B45309 !important; color: #1E293B !important; }
+      .header-meta-group strong, .portfolio-main-title, .crit-title { color: #0F172A !important; }
+      .teacher-identity { color: #B45309 !important; }
+      .teacher-rank-sub, .crit-desc { color: #334155 !important; }
+      .royal-quote-card { background: #F8FAFC !important; border: 1.5px solid #B45309 !important; }
+      .royal-leader-title { color: #92400E !important; }
+      .royal-quote-text { color: #1E293B !important; border-right-color: #B45309 !important; }
+      .section-heading { background: #FEF3C7 !important; border: 1px solid #B45309 !important; }
+      .section-heading h2 { color: #92400E !important; }
+      .criterion-card { background: #FFFFFF !important; border: 1.5px solid #CBD5E1 !important; box-shadow: none !important; break-inside: avoid; }
+      .evidence-box { background: #F8FAFC !important; border: 1px dashed #94A3B8 !important; color: #0F172A !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="portfolioCosmos"></canvas>
+
+  <div class="top-dock-wrap">
+    <header class="top-dock">
+      <div class="brand-box">
+        <div class="m-crest">M</div>
+        <span id="navBrand" class="brand-txt">ملف الإنجاز المهني — تعليم عسير</span>
+      </div>
+      <div class="dock-actions">
+        <button type="button" class="pill-btn print-btn" onclick="window.print()">
+          <span>🖨️</span>
+          <span id="navPrint">طباعة الغلاف والملف (PDF)</span>
+        </button>
+        <button type="button" class="pill-btn" onclick="togglePortfolioLang()">
+          <span id="navLang">English</span>
+          <span>🌐</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <section class="cover-sheet">
+      <div class="official-header-bar">
+        <div class="header-meta-group">
+          <span id="hdrMin">المملكة العربية السعودية — وزارة التعليم</span>
+          <strong id="hdrDir">الإدارة العامة للتعليم بمنطقة عسير</strong>
+          <span id="hdrSch">ثانوية دار العلوم</span>
+        </div>
+        <div class="year-pill" id="hdrYear">العام الدراسي 2026 – 2027م</div>
+      </div>
+
+      <div class="cover-center">
+        <div class="diamond-crest"><span>✦</span></div>
+        <h1 id="coverTitle" class="portfolio-main-title">ملف الإنجاز والأداء المهني</h1>
+        إعداد: أ. مبارك آل مطلقة</div>
+        <div id="coverRole" class="teacher-rank-sub">معلم ممارس — تخصص اللغة الإنجليزية | مبتكر منصات تعليمية وتطبيقات ذكاء اصطناعي</div>
+      </div>
+
+      <div class="royal-quotes-grid">
+        <article class="royal-quote-card">
+          <div class="royal-leader-head">
+            <div class="royal-medallion">👑</div>
+            <div id="kingTitle" class="royal-leader-title">خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود — حفظه الله</div>
+          </div>
+          <p id="kingQuote" class="royal-quote-text">
+            «إن التعليم ركيزة أساسية تتحقق بها تطلعات شعوب أمتنا نحو التقدم والازدهار والتنمية والرقي الحضاري في المعارف والعلوم النافعة، والشباب هم أمل الأمة وعدة المستقبل.»
+          </p>
+        </article>
+
+        <article class="royal-quote-card">
+          <div class="royal-leader-head">
+            <div class="royal-medallion">🇸🇦</div>
+            <div id="crownTitle" class="royal-leader-title">صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز ولي العهد — حفظه الله</div>
+          </div>
+          <p id="crownQuote" class="royal-quote-text">
+            «طموحنا أن نبني وطناً أكثر ازدهاراً يجد فيه كل مواطن ما يتمناه، فمستقبل وطننا الذي نبنيه معاً لن نقبل إلا أن نجعله في مقدمة دول العالم، بالتعليم والتأهيل.»
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2 id="secCriteriaTitle">مصفوفة معايير الأداء الوظيفي والشواهد (رتبة معلم ممارس — 100%)</h2>
+      <span id="secCriteriaBadge" style="font-size:11.5px; color:#6EE7B7; font-weight:800;">توثيق واقعي ومحدث</span>
+    </div>
+
+    <section id="criteriaContainer" class="criteria-grid"></section>
+  </main>
+  <script>
+    const CRITERIA_DATA = [
+      {
+        num: "01", weight: "10%", status: "pending",
+        arTitle: "أداء الواجبات الوظيفية",
+        enTitle: "Performing Job Duties",
+        arDesc: "الالتزام بأخلاقيات المهنة، الانضباط الوظيفي، وتنفيذ المهام المدرسية بمسؤولية.",
+        enDesc: "Adhering to professional ethics, attendance discipline, and school responsibilities.",
+        arEv: "قيد التوثيق: بيان الانتظام الوظيفي، الجدول المدرسي، وحصص الانتظار والمناوبة.",
+        enEv: "Pending: Attendance record, teaching schedule, and supervision duties."
+      },
+      {
+        num: "02", weight: "10%", status: "ready",
+        arTitle: "التفاعل مع المجتمع المهني",
+        enTitle: "Professional Learning Community",
+        arDesc: "تبادل الخبرات التربوية، نشر الممارسات المبتكرة، والتطوير المهني المستمر.",
+        enDesc: "Sharing educational practices, publishing innovations, and continuous development.",
+        arEv: "موثق: نشر الإنتاج المعرفي والتقني عبر منصات التوثيق الأكاديمي (ORCID & Zenodo DOI) + الدورات التدريبية.",
+        enEv: "Verified: Academic & EdTech publications (ORCID & Zenodo DOI) + training certificates."
+      },
+      {
+        num: "03", weight: "10%", status: "pending",
+        arTitle: "التفاعل مع أولياء الأمور",
+        enTitle: "Engaging with Parents",
+        arDesc: "بناء شراكة فاعلة مع الأسرة لمتابعة التقدم الدراسي والسلوكي للطلاب.",
+        enDesc: "Building effective partnerships with families to track student progress.",
+        arEv: "قيد التوثيق: سجل التواصل مع أولياء الأمور، إشعارات المستوى، ومحاضر اللقاءات.",
+        enEv: "Pending: Parent communication log, progress notices, and meeting minutes."
+      },
+      {
+        num: "04", weight: "10%", status: "ready",
+        arTitle: "التنويع في استراتيجيات التدريس",
+        enTitle: "Diversifying Teaching Strategies",
+        arDesc: "مراعاة الفروق الفردية وأنماط التعلم المتنوعة لتفعيل دور الطالب في الحصة.",
+        enDesc: "Addressing individual differences and learning styles for active student engagement.",
+        arEv: "موثق: تطبيق التعلم التكيفي وتفريد التعليم وفق أنماط التعلم (VARK) داخل بيئة التعلم.",
+        enEv: "Verified: Adaptive learning & differentiated instruction tailored to VARK styles."
+      },
+      {
+        num: "05", weight: "10%", status: "ready",
+        arTitle: "تحسين نتائج المتعلمين",
+        enTitle: "Improving Learner Outcomes",
+        arDesc: "تصميم برامج علاجية وإثرائية لرفع مستوى التحصيل الدراسي والمهاري.",
+        enDesc: "Designing remedial and enrichment programs to elevate student achievement.",
+        arEv: "موثق: مسارات المعالجة الذكية والاختبارات القبلية والبعدية لقياس أثر التعلم.",
+        enEv: "Verified: Smart remedial tracks and pre/post assessments measuring learning impact."
+      },
+      {
+        num: "06", weight: "10%", status: "ready",
+        arTitle: "إعداد وتنفيذ خطة التعلم",
+        enTitle: "Preparing & Executing Learning Plans",
+        arDesc: "التخطيط المنظم للمقرر الدراسي وتنفيذ الأنشطة الصفية واللاصفية بفاعلية.",
+        enDesc: "Systematic curriculum planning and effective execution of learning activities.",
+        arEv: "موثق: فهرسة الوحدات الدراسية والمهام التفاعلية المتدرجة وفق الأهداف التعليمية.",
+        enEv: "Verified: Structured unit catalog and progressive interactive learning tasks."
+      },
+      {
+        num: "07", weight: "10%", status: "ready",
+        arTitle: "توظيف تقنيات ووسائل التعلم",
+        enTitle: "Integrating Learning Technologies",
+        arDesc: "استثمار التقنية الحديثة والذكاء الاصطناعي في إثراء العملية التعليمية.",
+        enDesc: "Leveraging modern technology and AI tools to enrich the learning experience.",
+        arEv: "موثق (نقطة تميز): ابتكار منصة تعليمية تفاعلية متكاملة ومختبرات نطق ومحادثة ذكية.",
+        enEv: "Verified (Highlight): Developing an interactive EdTech platform & AI speech labs."
+      },
+      {
+        num: "08", weight: "5%", status: "ready",
+        arTitle: "تهيئة البيئة التعليمية",
+        enTitle: "Preparing the Learning Environment",
+        arDesc: "توفير بيئة صفية ورقمية آمنة وجاذبة ومحفزة على الإبداع والمشاركة.",
+        enDesc: "Fostering a safe, engaging, and motivating classroom and digital environment.",
+        arEv: "موثق: تصميم واجهات تعلم تفاعلية آمنة وخالية من المشتتات مع تعزيز الدافعية.",
+        enEv: "Verified: Distraction-free, psychologically safe interactive learning interfaces."
+      },
+      {
+        num: "09", weight: "5%", status: "ready",
+        arTitle: "الإدارة الصفية",
+        enTitle: "Classroom Management",
+        arDesc: "ضبط إيقاع الحصة واستثمار الوقت وتعزيز السلوك الإيجابي والانضباط الذاتي.",
+        enDesc: "Managing lesson pacing, maximizing instructional time, and reinforcing positive behavior.",
+        arEv: "موثق: نظام النقاط التحفيزية ولوحة الشرف المنضبطة لتعزيز التنافس الإيجابي.",
+        enEv: "Verified: Motivational points system and disciplined honor board."
+      },
+      {
+        num: "10", weight: "10%", status: "ready",
+        arTitle: "تحليل نتائج المتعلمين وتشخيصهم",
+        enTitle: "Analyzing & Diagnosing Learner Results",
+        arDesc: "توظيف أدوات القياس لتشخيص نقاط القوة والضعف وبناء خطط التحسين.",
+        enDesc: "Using diagnostic tools to identify strengths/gaps and build improvement plans.",
+        arEv: "موثق: اختبارات تحديد المستوى التفاعلية (CEFR) وتحليل الأخطاء الشائعة للمتعلمين.",
+        enEv: "Verified: Interactive CEFR placement diagnostics and common error analysis."
+      },
+      {
+        num: "11", weight: "10%", status: "ready",
+        arTitle: "تنوع أساليب التقويم",
+        enTitle: "Diversifying Assessment Methods",
+        arDesc: "استخدام أدوات تقويم متنوعة (أدائية، شفهية، إلكترونية) لقياس نواتج التعلم بدقة.",
+        enDesc: "Applying varied assessment tools (performance, oral, digital) to measure outcomes.",
+        arEv: "موثق: اختبارات قصيرة، تقييم نطق صوتي مباشر، ومحاكي اختبارات بمؤقت زمني.",
+        enEv: "Verified: Quizzes, live pronunciation assessment, and timed exam simulators."
+      }
+    ];
+
+    let lang = "ar";
+    function renderCriteria() {
+      const isAr = lang === "ar";
+      const container = document.getElementById("criteriaContainer");
+      container.innerHTML = CRITERIA_DATA.map(c => `
+        <article class="criterion-card">
+          <div class="crit-top">
+            <span class="crit-num">${isAr ? "المعيار" : "Criterion"} ${c.num}</span>
+            <span class="crit-weight">${isAr ? "الوزن:" : "Weight:"} ${c.weight}</span>
+          </div>
+          <h3 class="crit-title">${isAr ? c.arTitle : c.enTitle}</h3>
+          <p class="crit-desc">${isAr ? c.arDesc : c.enDesc}</p>
+          <div class="evidence-box">
+            <span class="evidence-status ${c.status === 'ready' ? 'status-ready' : 'status-pending'}">
+              ${c.status === 'ready' ? (isAr ? '✓ شاهد متوفر' : '✓ Evidence Ready') : (isAr ? '⏳ بانتظار إرفاق الشاهد' : '⏳ Evidence Needed')}
+            </span>
+            <div>${isAr ? c.arEv : c.enEv}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.togglePortfolioLang = function () {
+      lang = lang === "ar" ? "en" : "ar";
+      const isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.getElementById("navBrand").textContent = isAr ? "ملف الإنجاز المهني — تعليم عسير" : "Professional Portfolio — Asir Education";
+      document.getElementById("navPrint").textContent = isAr ? "طباعة الغلاف والملف (PDF)" : "Print Cover & Portfolio (PDF)";
+      document.getElementById("navLang").textContent = isAr ? "English" : "العربية";
+      document.getElementById("hdrMin").textContent = isAr ? "المملكة العربية السعودية — وزارة التعليم" : "Kingdom of Saudi Arabia — Ministry of Education";
+      document.getElementById("hdrDir").textContent = isAr ? "الإدارة العامة للتعليم بمنطقة عسير" : "General Directorate of Education in Asir";
+      document.getElementById("hdrSch").textContent = isAr ? "ثانوية دار العلوم" : "Dar Al-Ulum Secondary School";
+      document.getElementById("hdrYear").textContent = isAr ? "العام الدراسي 2026 – 2027م" : "Academic Year 2026 – 2027";
+      document.getElementById("coverTitle").textContent = isAr ? "ملف الإنجاز والأداء المهني" : "Professional Achievement & Performance Portfolio";
+      document.getElementById("coverName").textContent = isAr ? "إعداد: أ. مبارك آل مطلقة" : "Prepared by: Tr. Mubarak Almutlakah";
+      document.getElementById("coverRole").textContent = isAr ? "معلم ممارس — تخصص اللغة الإنجليزية | مبتكر منصات تعليمية وتطبيقات ذكاء اصطناعي" : "Practitioner Teacher — English Language | EdTech & AI Innovator";
+      document.getElementById("kingTitle").textContent = isAr ? "خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود — حفظه الله" : "Custodian of the Two Holy Mosques King Salman bin Abdulaziz Al Saud";
+      document.getElementById("kingQuote").textContent = isAr ? "«إن التعليم ركيزة أساسية تتحقق بها تطلعات شعوب أمتنا نحو التقدم والازدهار والتنمية والرقي الحضاري في المعارف والعلوم النافعة، والشباب هم أمل الأمة وعدة المستقبل.»" : "“Education is a fundamental pillar through which the aspirations of our nation towards progress, prosperity, development, and civilizational advancement are achieved, and youth are the hope of the nation and the asset of the future.”";
+      document.getElementById("crownTitle").textContent = isAr ? "صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز ولي العهد — حفظه الله" : "HRH Crown Prince Mohammed bin Salman bin Abdulaziz Al Saud";
+      document.getElementById("crownQuote").textContent = isAr ? "«طموحنا أن نبني وطناً أكثر ازدهاراً يجد فيه كل مواطن ما يتمناه، فمستقبل وطننا الذي نبنيه معاً لن نقبل إلا أن نجعله في مقدمة دول العالم، بالتعليم والتأهيل.»" : "“Our ambition is to build a more prosperous nation in which every citizen finds what they wish for; the future of our nation that we build together, we will only accept making it at the forefront of the world’s nations, through education and qualification.”";
+      document.getElementById("secCriteriaTitle").textContent = isAr ? "مصفوفة معايير الأداء الوظيفي والشواهد (رتبة معلم ممارس — 100%)" : "Job Performance Standards & Evidence Matrix (Practitioner Teacher — 100%)";
+      document.getElementById("secCriteriaBadge").textContent = isAr ? "توثيق واقعي ومحدث" : "Verified & Updated";
+      renderCriteria();
+    };
+
+    renderCriteria();
+
+    const canvas = document.getElementById("portfolioCosmos");
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0;
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize);
+    resize();
+    const pts = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
+    }));
+    function drawBg() {
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach((p, i) => {
+        p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
+        for (let j = i + 1; j < pts.length; j++) {
+          const d = Math.hypot(p.x - pts[j].x, p.y - pts[j].y);
+          if (d < 130) {
+            ctx.strokeStyle = `rgba(250, 204, 21, ${(1 - d / 130) * 0.16})`;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = "rgba(250, 204, 21, 0.38)";
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2); ctx.fill();
+      });
+      requestAnimationFrame(drawBg);
+    }
+    drawBg();
+  </script>
+</body>
+</html>
+
