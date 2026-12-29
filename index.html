@@ -231,7 +231,7 @@
         enDesc: "Adhering to professional ethics, attendance discipline, and school responsibilities.",
         arEv: "موثق: الجدول المدرسي المعتمد بثانوية دار العلوم (مجمع الدارة التعليمي) بتاريخ 26/12/2026م بواقع 12 حصة أسبوعياً للصف الثالث الثانوي (أ، ب، ج)، مع الانضباط الوظيفي وحصص الانتظار.",
         enEv: "Verified: Approved school schedule at Dar Al-Ulum Secondary School dated 26/12/2026 (12 weekly periods for 3rd Secondary classes A, B, C), with full attendance discipline.",
-        defaultImg: "schedule.jpg"
+                defaultImgs: ["c1_1.jpg", "c1_2.jpg", "c1_3.jpg", "c1_4.jpg", "c1_5.jpg"]
       },
       {
         num: "02", weight: "10%", status: "ready",
@@ -335,7 +335,7 @@
         const custom = savedEv[c.num] || {};
         const evText = isAr ? (custom.arEv || c.arEv) : (custom.enEv || c.enEv);
         const evUrl = custom.url || "";
-                const evImg = custom.img || c.defaultImg || "";
+                        const imgs = [...(c.defaultImgs || []), ...(custom.imgs || (custom.img ? [custom.img] : []))];
         return `
         <article class="criterion-card">
           <div class="crit-top">
@@ -351,7 +351,7 @@
             </div>
             <div>${evText}</div>
             ${evUrl ? `<div style="margin-top:6px;"><a href="${evUrl}" target="_blank" rel="noopener" style="color:#38BDF8; font-size:11.5px; font-weight:800; text-decoration:underline;">🔗 ${isAr ? "معاينة رابط الشاهد" : "View Evidence Link"}</a></div>` : ""}
-            ${evImg ? `<div style="margin-top:8px;"><img src="${evImg}" alt="Evidence" style="width:100%; max-height:190px; object-fit:cover; border-radius:12px; border:1px solid rgba(250,204,21,0.45);" /></div>` : ""}
+           ${imgs.length ? `<div style="margin-top:8px; display:grid; grid-template-columns:repeat(auto-fill, minmax(115px, 1fr)); gap:6px;">${imgs.map(src => `<img src="${src}" alt="Evidence" onerror="this.style.display='none'" onclick="window.open(this.src,'_blank')" style="width:100%; height:115px; object-fit:cover; border-radius:10px; border:1px solid rgba(250,204,21,0.45); cursor:zoom-in;" />`).join("")}</div>` : ""}
           </div>
         </article>`;
       }).join("");
