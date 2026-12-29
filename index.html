@@ -46,7 +46,7 @@
     .pill-btn {
       padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.45);
       background: rgba(15,23,42,0.65); color: #FEF9C3; font-size: 11.5px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
     .pill-btn.print-btn { background: linear-gradient(135deg, rgba(250,204,21,0.28), rgba(10,18,42,0.75)); }
     .container {
@@ -111,9 +111,8 @@
     .evidence-box { padding: 10px 12px; border-radius: 12px; background: rgba(2,6,23,0.65); border: 1px dashed rgba(250,204,21,0.4); font-size: 12px; line-height: 1.6; color: #FEF9C3; }
     .evidence-status { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
     .status-ready { background: rgba(16,185,129,0.2); color: #6EE7B7; }
-    .status-pending { background: rgba(245,158,11,0.2); color: #FCD34D; }
     @media print {
-           button { display: none !important; } 
+      button { display: none !important; }
       body { background: #FFFFFF !important; color: #0F172A !important; padding: 0 !important; }
       canvas#portfolioCosmos, .top-dock-wrap { display: none !important; }
       .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -144,13 +143,15 @@
       <div class="dock-actions">
         <button type="button" class="pill-btn print-btn" onclick="window.print()">
           <span>🖨️</span>
-          <span id="navPrint" style="white-space:nowrap;">طباعة PDF</span>
+          <span id="navPrint">طباعة PDF</span>
         </button>
         <button type="button" class="pill-btn" onclick="togglePortfolioLang()">
           <span id="navLang">English</span>
           <span>🌐</span>
         </button>
       </div>
+    </header>
+  </div>
 
   <main class="container">
     <section class="cover-sheet">
@@ -199,33 +200,28 @@
     </div>
 
     <section id="criteriaContainer" class="criteria-grid"></section>
-        <!-- نافذة إرفاق الشواهد التفاعلية لكل معيار -->
+
     <div id="evModal" style="display:none; position:fixed; inset:0; z-index:999; background:rgba(2,6,23,0.85); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:16px;">
       <div style="width:100%; max-width:440px; border-radius:24px; padding:20px; background:#0B142E; border:1.5px solid #FACC15; box-shadow:0 20px 50px rgba(0,0,0,0.8); color:#F8FAFC; display:flex; flex-direction:column; gap:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong id="evModalTitle" style="color:#FACC15; font-size:15px;">📎 إرفاق شاهد للمعيار</strong>
           <button type="button" onclick="closeEvModal()" style="background:none; border:none; color:#94A3B8; font-size:20px; cursor:pointer;">✕</button>
         </div>
-
         <label style="font-size:12px; color:#CBD5E1; font-weight:700;">وصف الشاهد الحقيقي (عربي):</label>
         <textarea id="evInputAr" rows="2" style="width:100%; padding:10px; border-radius:12px; background:#020617; border:1px solid #334155; color:#FFFFFF; font-size:12.5px;"></textarea>
-
-        <label style="font-size:12px; color:#CBD5E1; font-weight:700;">رابط الشاهد (اختياري — مثل رابط المنصة أو البحث):</label>
+        <label style="font-size:12px; color:#CBD5E1; font-weight:700;">رابط الشاهد (اختياري):</label>
         <input type="url" id="evInputUrl" placeholder="https://..." dir="ltr" style="width:100%; padding:10px; border-radius:12px; background:#020617; border:1px solid #334155; color:#38BDF8; font-size:12.5px;" />
-
-        <label style="font-size:12px; color:#CBD5E1; font-weight:700;">أو اختر صورة الشاهد من جوالك (تُطبع تلقائياً مع الملف):</label>
+        <label style="font-size:12px; color:#CBD5E1; font-weight:700;">أو اختر صورة الشاهد من جوالك:</label>
         <input type="file" id="evInputFile" accept="image/*" style="width:100%; padding:8px; border-radius:12px; background:#020617; border:1px dashed #FACC15; color:#FEF9C3; font-size:12px;" />
-
         <div style="display:flex; gap:8px; margin-top:6px;">
           <button type="button" onclick="saveEvidenceItem()" style="flex:1; padding:11px; border-radius:999px; border:none; background:linear-gradient(135deg,#FEF08A,#EAB308); color:#020617; font-weight:900; font-size:13px; cursor:pointer;">💾 حفظ الشاهد</button>
           <button type="button" onclick="clearEvidenceMedia()" style="padding:11px 14px; border-radius:999px; border:1px solid #EF4444; background:rgba(239,68,68,0.15); color:#FCA5A5; font-weight:800; font-size:12px; cursor:pointer;">حذف الصورة</button>
         </div>
       </div>
     </div>
-
   </main>
   <script>
-        const CRITERIA_DATA = [
+    const CRITERIA_DATA = [
       {
         num: "01", weight: "10%", status: "ready",
         arTitle: "أداء الواجبات الوظيفية",
@@ -326,9 +322,8 @@
         enEv: "Verified: Quizzes, live pronunciation assessment, and timed exam simulators."
       }
     ];
-
     let lang = "ar";
-        let savedEv = JSON.parse(localStorage.getItem("mubarak_portfolio_ev_v1") || "{}");
+    let savedEv = JSON.parse(localStorage.getItem("mubarak_portfolio_ev_v1") || "{}");
     let activeCritNum = null;
 
     function renderCriteria() {
@@ -390,14 +385,12 @@
       const url = document.getElementById("evInputUrl").value.trim();
       const fileInput = document.getElementById("evInputFile");
       const prev = savedEv[activeCritNum] || {};
-
       const finalize = (imgData) => {
         savedEv[activeCritNum] = { arEv, url, img: imgData !== undefined ? imgData : prev.img };
         localStorage.setItem("mubarak_portfolio_ev_v1", JSON.stringify(savedEv));
         renderCriteria();
         closeEvModal();
       };
-
       if (fileInput.files && fileInput.files[0]) {
         const reader = new FileReader();
         reader.onload = e => finalize(e.target.result);
@@ -407,13 +400,12 @@
       }
     };
 
-        window.togglePortfolioLang = function () {
+    window.togglePortfolioLang = function () {
       lang = lang === "ar" ? "en" : "ar";
       const isAr = lang === "ar";
       document.documentElement.lang = lang;
       document.documentElement.dir = isAr ? "rtl" : "ltr";
-
-       const map = {
+      const map = {
         navBrand: isAr ? "ملف الإنجاز المهني — تعليم عسير" : "Professional Portfolio — Asir Education",
         navPrint: isAr ? "طباعة PDF" : "Print PDF",
         navLang: isAr ? "English" : "العربية",
@@ -431,7 +423,6 @@
         secCriteriaTitle: isAr ? "مصفوفة معايير الأداء الوظيفي والشواهد (رتبة معلم ممارس — 100%)" : "Job Performance Standards & Evidence Matrix (Practitioner Teacher — 100%)",
         secCriteriaBadge: isAr ? "توثيق واقعي ومحدث" : "Verified & Updated"
       };
-
       Object.entries(map).forEach(([id, txt]) => {
         const el = document.getElementById(id);
         if (el) el.textContent = txt;
@@ -471,4 +462,3 @@
   </script>
 </body>
 </html>
-
