@@ -286,7 +286,6 @@
         defaultImgs: ["c4_1.jpg", "c4_2.jpg", "c4_3.jpg"]
       },
       {
-      {
         num: "01", weight: "10%", status: "ready",
         arTitle: "أداء الواجبات الوظيفية",
         enTitle: "Performing Job Duties",
@@ -574,6 +573,96 @@
       renderCriteria();
     };
 
+        const LEGACY_DATA = [
+      {
+        img: "legacy_1.jpg",
+        arTitle: "تطوير المدارس والتميز الميداني",
+        enTitle: "School Development & Field Excellence",
+        arDesc: "شهادة شكر وتقدير من وحدة البرنامج الوطني لتطوير المدارس بالإدارة العامة للتعليم بمنطقة عسير (1441هـ) لقاء الجهود التطويرية والتربوية المتميزة.",
+        enDesc: "Certificate of Appreciation from the National School Development Program Unit, General Directorate of Education in Asir (1441H)."
+      },
+      {
+        img: "legacy_2.jpg",
+        arTitle: "التكليف كمنسق إعلامي بمكتب التعليم",
+        enTitle: "Media Coordinator Appointment",
+        arDesc: "صدور قرار مدير مكتب التعليم بوسط أبها بتكليفه منسقاً إعلامياً للمكتب، وتوثيق الخبر رسمياً في صحيفة عسير الإلكترونية.",
+        enDesc: "Officially appointed as Media Coordinator for the Central Abha Education Office, documented in Asir Electronic Newspaper.",
+        url: "https://" + "https://1asir.com"
+      },
+      {
+        img: "legacy_5.jpg",
+        arTitle: "الاعتماد المهني كمسؤول مونتاج",
+        enTitle: "Certified Video Production & Editing Lead",
+        arDesc: "بطاقة الاعتماد الرسمية كمسؤول مونتاج في صحيفة عسير الإلكترونية المرخصة، مع رصيد يتجاوز 80 منشوراً وتغطية إعلامية باسمه.",
+        enDesc: "Official accreditation card as Video Editing Lead at Asir Electronic Newspaper, with 80+ published reports and media coverages."
+      },
+      {
+        img: "legacy_6.jpg",
+        arTitle: "إشادة قيادات التعليم واعتماد الأعمال المرئية",
+        enTitle: "Leadership Endorsement of Digital Media",
+        arDesc: "إشادة مدير مكتب التعليم بوسط أبها بالأعمال المرئية التعليمية وترشيحها كنموذج معتمد لمدارس المكتب في قروب قيادات تعليم عسير.",
+        enDesc: "Endorsed by the Director of Central Abha Education Office as a benchmark media model for schools across Asir."
+      },
+      {
+        img: "legacy_4.jpg",
+        arTitle: "تغطية المناسبات الوطنية بجامعة الملك خالد",
+        enTitle: "National Events Coverage at KKU",
+        arDesc: "توثيق وتغطية تصريح معالي رئيس جامعة الملك خالد بمناسبة يوم العَلَم السعودي، بالإضافة إلى تغطية ندوة يوم القصة العالمي بالجامعة.",
+        enDesc: "Media coverage of the KKU President's statement on Saudi Flag Day and the World Story Day symposium at King Khalid University.",
+        url: "https://" + "https://1asir.com"
+      },
+      {
+        img: "legacy_7.jpg",
+        arTitle: "الحضور الرسمي في اللقاءات القيادية",
+        enTitle: "Official Presence at Leadership Forums",
+        arDesc: "المشاركة والتوثيق الإعلامي في اللقاءات الرسمية بحضور قيادات وزارة التعليم والإدارة العامة للتعليم بمنطقة عسير.",
+        enDesc: "Media documentation and official attendance at leadership forums with Ministry of Education and Asir Education executives."
+      }
+    ];
+
+    function renderLegacySection() {
+      const isAr = lang === "ar";
+      const critBox = document.getElementById("criteriaContainer");
+      if (!critBox) return;
+      let sec = document.getElementById("legacySection");
+      if (!sec) {
+        sec = document.createElement("section");
+        sec.id = "legacySection";
+        sec.style.cssText = "margin-top:34px; padding-top:26px; border-top:1px solid rgba(250,204,21,0.3);";
+        critBox.parentNode.insertBefore(sec, critBox.nextSibling);
+      }
+      sec.innerHTML = `
+        <div style="text-align:center; margin-bottom:18px;">
+          <span style="display:inline-block; padding:4px 14px; border-radius:999px; background:rgba(250,204,21,0.14); border:1px solid rgba(250,204,21,0.45); color:#FDE047; font-size:11px; font-weight:800; margin-bottom:8px;">
+            ${isAr ? "★ أرشيف الخبرات والاعتمادات التراكمية (مستقل عن تقييم العام الحالي)" : "★ Cumulative Career & Media Portfolio (Separate from Annual Evaluation)"}
+          </span>
+          <h2 style="margin:0 0 6px; font-size:20px; font-weight:900; color:#FEF9C3;">
+            ${isAr ? "السجل التراكمي والتميز القيادي والإعلامي" : "Cumulative Leadership & Media Excellence Record"}
+          </h2>
+          <p style="margin:0; font-size:12.5px; color:#CBD5E1;">
+            ${isAr ? "محطات مهنية موثقة في التطوير المدرسي، والتنسيق الإعلامي، والإنتاج المرئي (+80 منشوراً إعلامياً)." : "Documented milestones in school development, educational media coordination, and video production (80+ publications)."}
+          </p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:14px;">
+          ${LEGACY_DATA.map(item => `
+            <article class="criterion-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <img src="./${item.img}" alt="${isAr ? item.arTitle : item.enTitle}" onerror="this.style.display='none'" onclick="window.open(this.src,'_blank')" style="width:100%; height:165px; object-fit:cover; border-radius:10px; border:1px solid rgba(250,204,21,0.4); margin-bottom:10px; cursor:zoom-in;" />
+                <h3 class="crit-title" style="font-size:15px; margin-bottom:6px;">${isAr ? item.arTitle : item.enTitle}</h3>
+                <p class="crit-desc" style="font-size:12.5px; line-height:1.6;">${isAr ? item.arDesc : item.enDesc}</p>
+              </div>
+              ${item.url ? `<div style="margin-top:8px;"><a href="${item.url}" target="_blank" rel="noopener" style="color:#38BDF8; font-size:11.5px; font-weight:800; text-decoration:underline;">🔗 ${isAr ? "معاينة الخبر الرسمي" : "View Official Article"}</a></div>` : ""}
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    const _origRenderCriteria = renderCriteria;
+    renderCriteria = function() {
+      _origRenderCriteria();
+      renderLegacySection();
+    };
     renderCriteria();
 
     const canvas = document.getElementById("portfolioCosmos");
