@@ -228,64 +228,7 @@
   </main>
   <script>
     const CRITERIA_DATA = [
-      {
-        num: "01", weight: "10%", status: "ready",
-        arTitle: "أداء الواجبات الوظيفية",
-        enTitle: "Performing Job Duties",
-        arDesc: "الالتزام بأخلاقيات المهنة، الانضباط الوظيفي، وتنفيذ المهام المدرسية بمسؤولية.",
-        enDesc: "Adhering to professional ethics, attendance discipline, and school responsibilities.",
-        arImpact: "نسبة انضباط وحضور 100% بواقع 12 حصة أسبوعياً لـ 140 طالباً (ثالث ثانوي أ، ب، ج)، وتغطية حصص الانتظار والمناوبة واللجان دون أي تأخير.",
-        enImpact: "100% attendance & punctuality across 12 weekly periods serving 140 students (3rd Sec A, B, C), with full coverage of substitute periods and school committees.",
-        arTransfer: "أتمتة نماذج الرصد والمتابعة الإدارية داخل ثانوية دار العلوم ومشاركة قوالب التنظيم الرقمي مع زملاء التخصص وإدارة المدرسة.",
-        enTransfer: "Digitized administrative tracking templates at Dar Al-Ulum Secondary School and shared organizational workflows with colleagues and school leadership.",
-        arEv: "موثق: الجدول المدرسي المعتمد بثانوية دار العلوم (مجمع الدارة التعليمي) بتاريخ 26/12/2026م، وتكليفات اللجان المدرسية، وسجل الانضباط الوظيفي.",
-        enEv: "Verified: Approved school schedule at Dar Al-Ulum Secondary School dated 26/12/2026, committee assignments, and official attendance logs.",
-        defaultImgs: ["c1_1.jpg", "c1_2.jpg", "c1_3.jpg", "c1_4.jpg", "c1_5.jpg"]
-      },
-      {
-        num: "02", weight: "10%", status: "ready",
-        arTitle: "التفاعل مع المجتمع المهني",
-        enTitle: "Professional Learning Community",
-        arDesc: "تبادل الخبرات التربوية، نشر الممارسات المبتكرة، والتطوير المهني المستمر.",
-        enDesc: "Sharing educational practices, publishing innovations, and continuous development.",
-        arImpact: "توثيق 3 أبحاث ومبادرات تقنية بمعرفات دولية (ORCID & Zenodo DOI)، وتنفيذ 3 ورش تدريبية (ورشتان للمعلمين وورشة للطلاب) استفاد منها أكثر من 160 مستفيداً.",
-        enImpact: "Published 3 EdTech research outputs with international identifiers (ORCID & Zenodo DOI) and delivered 3 workshops (2 for teachers, 1 for students) benefiting 160+ participants.",
-        arTransfer: "قيادة مجتمع التعلم المهني في توظيف الذكاء الاصطناعي التكيفي، واعتماد خطة تطوير مهني مستدامة للفصل الدراسي الثاني.",
-        enTransfer: "Led PLC initiatives on adaptive AI in education and established a structured professional development roadmap for Term 2.",
-        arEv: "موثق دولياً: سجل الباحث المعتمد في (ORCID: 0009-0003-7286-0114)، والعمل البحثي/التقني المنشور بمعرف (DOI: 10.5281/zenodo.25100008)، وتوظيف التأهيل الدولي في تدريس اللغة الإنجليزية (ELTeach - National Geographic Learning & ETS) في بناء مسارات التعلم التكيفية هذا العام، بالإضافة إلى تقديم 3 ورش تدريبية.",
-        enEv: "Internationally Verified: Indexed researcher profile (ORCID: 0009-0003-7286-0114), published EdTech work (DOI: 10.5281/zenodo.25100008), applying international ELT certification (ELTeach - National Geographic Learning & ETS) to current adaptive learning tracks, plus 3 delivered workshops.",
-        defaultUrl: "https://" + "doi.org/10.5281/zenodo.25100008",
-        defaultImgs: ["c2_1.jpg", "c2_2.jpg", "c2_3.jpg", "c2_4.jpg", "c2_5.jpg"]
-      },
-            {
-        num: "03", weight: "10%", status: "ready",
-        arTitle: "التفاعل مع أولياء الأمور",
-        enTitle: "Engaging with Parents",
-        arDesc: "بناء شراكة فاعلة مع الأسرة لمتابعة التقدم الدراسي والسلوكي للطلاب.",
-        enDesc: "Building effective partnerships with families to track student progress.",
-        arImpact: "إرسال تقارير تقدم فردية دورية لأولياء أمور 140 طالباً، وتحقيق استجابة أسرية تجاوزت 85% في متابعة الخطط العلاجية وتحسن الانضباط.",
-        enImpact: "Delivered periodic individual progress reports to parents of 140 students, achieving 85%+ family engagement in remedial follow-ups and academic discipline.",
-        arTransfer: "ابتكار بطاقات 'مرآة الأداء' المشفرة التي تمكّن ولي الأمر من الاطلاع على مستوى ابنه الفعلي عبر جوال الطالب دون انتهاك الخصوصية (Zero-PII).",
-        enTransfer: "Designed verifiable 'Performance Mirror' cards allowing parents to inspect real-time student progress directly on the student's device with Zero-PII privacy.",
-        arEv: "موثق: نماذج الإشعارات الدورية لأولياء الأمور، سجلات التواصل عبر القنوات الرسمية المعتمدة، وبطاقات متابعة التحسن.",
-        enEv: "Verified: Periodic parent notification templates, official school communication logs, and student progress follow-up cards.",
-        defaultImgs: ["c3_1.jpg", "c3_2.jpg", "c3_3.jpg"]
-      },
-      {
-        num: "04", weight: "10%", status: "ready",
-        arTitle: "التنويع في استراتيجيات التدريس",
-        enTitle: "Diversifying Teaching Strategies",
-        arDesc: "مراعاة الفروق الفردية وأنماط التعلم المتنوعة لتفعيل دور الطالب في الحصة.",
-        enDesc: "Addressing individual differences and learning styles for active student engagement.",
-        arImpact: "تطبيق 8 مسارات تعلم تكيفية تغطي جميع أنماط التعلم (البصري، السمعي، الحركي، القرائي)، مما رفع نسبة التفاعل الصفي والرقمي إلى 94%.",
-        enImpact: "Implemented 8 adaptive learning tracks covering all VARK styles (Visual, Auditory, Kinesthetic, Reading), elevating classroom and digital engagement to 94%.",
-        arTransfer: "نقل تجربة 'التعلم الصامت والتغذية الراجعة البصرية الفورية' لزملاء التخصص لتقليل التشتت الذهني أثناء التدريب.",
-        enTransfer: "Shared the 'Silent Interaction & Visual Feedback' model with peers to minimize cognitive distraction during active practice.",
-        arEv: "موثق: نماذج تحضير الدروس باستراتيجيات التعلم النشط، ومختبرات المحاكاة التفاعلية المخصصة لأنماط VARK.",
-        enEv: "Verified: Active learning lesson plans and interactive simulation labs tailored to VARK learning styles.",
-        defaultImgs: ["c4_1.jpg", "c4_2.jpg", "c4_3.jpg"]
-      },
-      {
+      { 
         num: "01", weight: "10%", status: "ready",
         arTitle: "أداء الواجبات الوظيفية",
         enTitle: "Performing Job Duties",
