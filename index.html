@@ -637,6 +637,81 @@
       _origRenderCriteria();
       renderLegacySection();
     };
+        let activePage = 1;
+
+    function switchPortfolioPage(pageNum) {
+      activePage = (activePage === pageNum && pageNum !== 1) ? 1 : pageNum;
+      const coverSec = document.querySelector(".cover-sheet");
+      const critBox = document.getElementById("criteriaContainer");
+      const critSec = critBox ? (critBox.closest("section") || critBox) : null;
+      const legacySec = document.getElementById("legacySection");
+
+      if (coverSec) coverSec.style.display = (activePage === 1) ? "" : "none";
+      if (critSec) critSec.style.display = (activePage === 2) ? "" : "none";
+      if (legacySec) legacySec.style.display = (activePage === 3) ? "" : "none";
+
+      renderFloatingNav();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderFloatingNav() {
+      const isAr = lang === "ar";
+      document.body.style.paddingBottom = "88px";
+
+      const topHeader = document.querySelector("header, .topbar, .app-header");
+      if (topHeader && !topHeader.dataset.homeBound) {
+        topHeader.dataset.homeBound = "1";
+        topHeader.style.cursor = "pointer";
+        topHeader.addEventListener("click", (e) => {
+          if (!e.target.closest("button, a")) switchPortfolioPage(1);
+        });
+      }
+
+      let dock = document.getElementById("floatingSectionDock");
+      if (!dock) {
+        dock = document.createElement("nav");
+        dock.id = "floatingSectionDock";
+        dock.className = "no-print";
+        dock.style.cssText = "position:fixed; bottom:16px; left:50%; transform:translateX(-50%); z-index:9999; width:min(92vw, 400px); padding:6px; border-radius:999px; background:rgba(10,17,36,0.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1.5px solid rgba(250,204,21,0.55); box-shadow:0 12px 32px rgba(0,0,0,0.65); display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;";
+        document.body.appendChild(dock);
+      }
+
+      const tabs = [
+        { num: 2, icon: "📊", ar: "المعايير الـ 11", en: "11 Criteria" },
+        { num: 3, icon: "🏆", ar: "السجل التراكمي", en: "Archive" }
+      ];
+
+      dock.innerHTML = tabs.map(t => {
+        const active = activePage === t.num;
+        return `
+          <button type="button" onclick="switchPortfolioPage(${t.num})" style="
+            padding:12px 10px; border-radius:999px; border:none; cursor:pointer; font-family:inherit;
+            display:flex; align-items:center; justify-content:center; gap:6px;
+            background:${active ? "linear-gradient(135deg, #FACC15, #EAB308)" : "rgba(255,255,255,0.04)"};
+            color:${active ? "#060B19" : "#E2E8F0"};
+            font-size:13.5px; font-weight:900;
+            box-shadow:${active ? "0 4px 14px rgba(250,204,21,0.4)" : "none"};
+            transition:all 0.2s ease;">
+            <span style="font-size:16px;">${active ? "🏛️" : t.icon}</span>
+            <span>${active ? (isAr ? "العودة للواجهة" : "Back to Cover") : (isAr ? t.ar : t.en)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    if (!document.getElementById("printAllPagesStyle")) {
+      const st = document.createElement("style");
+      st.id = "printAllPagesStyle";
+      st.textContent = `@media print { .no-print { display: none !important; } body { padding-bottom: 0 !important; } .cover-sheet, #legacySection, main.container > section { display: block !important; page-break-after: always; } }`;
+      document.head.appendChild(st);
+    }
+
+    const _origRenderAll = renderCriteria;
+    renderCriteria = function() {
+      _origRenderAll();
+      switchPortfolioPage(activePage);
+    };
+
     renderCriteria();
 
     const canvas = document.getElementById("portfolioCosmos");
