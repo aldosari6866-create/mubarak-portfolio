@@ -130,6 +130,29 @@
       .criterion-card { background: #FFFFFF !important; border: 1.5px solid #CBD5E1 !important; box-shadow: none !important; break-inside: avoid; }
       .evidence-box { background: #F8FAFC !important; border: 1px dashed #94A3B8 !important; color: #0F172A !important; }
     }
+   /* تأثير الإضاءة الدوارة حول الأزرار */
+@property --glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinButtonGlow {
+  to { --glow-angle: 360deg; }
+}
+
+.pill-btn, .print-btn, .glow-btn {
+  position: relative !important;
+  z-index: 1;
+  border: 2px solid transparent !important;
+  background-clip: padding-box, border-box !important;
+  background-origin: padding-box, border-box !important;
+  background-image: 
+    linear-gradient(#0f172a, #0f172a),
+    conic-gradient(from var(--glow-angle), transparent 65%, #facc15 82%, #38bdf8 92%, #facc15 100%) !important;
+  animation: spinButtonGlow 3.2s linear infinite;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.18);
+} 
   </style>
  <link rel="manifest" href="./manifest.json">
 </head>
