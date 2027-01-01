@@ -412,17 +412,26 @@
     let savedEv = JSON.parse(localStorage.getItem("mubarak_portfolio_ev_v1") || "{}");
     let activeCritNum = null;
 
-        function renderCriteria() {
+            function renderCriteria() {
       const isAr = lang === "ar";
       const container = document.getElementById("criteriaContainer");
+      const fmtBullets = txt => txt.replace(/•/g, '<br>• ').replace(/^<br>/, '');
+
       container.innerHTML = CRITERIA_DATA.map(c => {
         const custom = savedEv[c.num] || {};
         const evText = isAr ? (custom.arEv || c.arEv) : (custom.enEv || c.enEv);
         const impactText = isAr ? (custom.arImpact || c.arImpact || "") : (custom.enImpact || c.enImpact || "");
         const transferText = isAr ? (custom.arTransfer || c.arTransfer || "") : (custom.enTransfer || c.enTransfer || "");
         const evUrl = custom.url || c.defaultUrl || "";
-        const imgs = [...(c.defaultImgs || []), ...(custom.imgs || (custom.img ? [custom.img] : []))];
-         const qrSrc = evUrl ? ("https://" + "quickchart.io/qr?size=120&text=" + encodeURIComponent(evUrl)) : "";
+
+        const n = parseInt(c.num, 10);
+        const autoImgs = Array.from({ length: 10 }, (_, i) => `./images/c${n}_${i + 1}.jpg`);
+        const extraImgs = [...(c.defaultImgs || []), ...(custom.imgs || (custom.img ? [custom.img] : []))].filter(
+          s => !new RegExp(`^(?:\\./)?(?:images/)?c${n}_\\d+\\.jpg$`, "i").test(s)
+        );
+        const imgs = [...autoImgs, ...extraImgs];
+        const qrSrc = evUrl ? ("https://" + "quickchart.io/qr?size=120&text=" + encodeURIComponent(evUrl)) : "";
+
         return `
         <article class="criterion-card">
           <div class="crit-top">
@@ -438,13 +447,13 @@
           ${impactText ? `
           <div style="margin:8px 0; padding:8px 11px; border-radius:10px; background:linear-gradient(135deg, rgba(250,204,21,0.16), rgba(217,119,6,0.08)); border:1px solid rgba(250,204,21,0.45);">
             <div style="font-size:10.5px; font-weight:800; color:#FDE047; margin-bottom:2px;">📈 ${isAr ? "الأثر الكمي والنتائج المحققة:" : "Measurable Quantitative Impact:"}</div>
-            <div style="font-size:12px; font-weight:700; color:#FEF9C3; line-height:1.5;">${impactText}</div>
+            <div style="font-size:12px; font-weight:700; color:#FEF9C3; line-height:1.6;">${fmtBullets(impactText)}</div>
           </div>` : ""}
 
           ${transferText ? `
           <div style="margin:6px 0 8px; padding:7px 11px; border-radius:10px; background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.35);">
             <div style="font-size:10.5px; font-weight:800; color:#7DD3FC; margin-bottom:2px;">🌐 ${isAr ? "نقل الأثر والريادة المؤسسية:" : "Knowledge Transfer & Leadership:"}</div>
-            <div style="font-size:11.5px; color:#E0F2FE; line-height:1.5;">${transferText}</div>
+            <div style="font-size:11.5px; color:#E0F2FE; line-height:1.6;">${fmtBullets(transferText)}</div>
           </div>` : ""}
 
           <div class="evidence-box">
@@ -452,18 +461,19 @@
               <span class="evidence-status status-ready">${isAr ? "✓ شاهد موثق" : "✓ Verified Evidence"}</span>
               <button type="button" onclick="openEvModal('${c.num}')" style="padding:3px 9px; border-radius:999px; border:1px solid rgba(250,204,21,0.5); background:rgba(250,204,21,0.14); color:#FEF9C3; font-size:10.5px; font-weight:800; cursor:pointer;">📎 ${isAr ? "إرفاق / تعديل" : "Attach / Edit"}</button>
             </div>
-            <div style="line-height:1.7;">${evText.replace(/•/g, '<br>• ').replace(/^<br>/, '')}</div>
+            <div style="line-height:1.7;">${fmtBullets(evText)}</div>
             ${evUrl ? `
             <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 8px; border-radius:8px; background:rgba(15,23,42,0.5); border:1px solid rgba(56,189,248,0.25);">
               <a href="${evUrl}" target="_blank" rel="noopener" style="color:#38BDF8; font-size:11.5px; font-weight:800; text-decoration:underline;">🔗 ${isAr ? "معاينة رابط الشاهد الحي" : "View Live Evidence Link"}</a>
-             <img src="${qrSrc}" alt="QR" onerror="this.style.display='none'" style="width:48px; height:48px; border-radius:6px; background:#fff; padding:2px;" title="QR للتحقق السريع عند الطباعة" />
+              <img src="${qrSrc}" alt="QR" onerror="this.style.display='none'" style="width:48px; height:48px; border-radius:6px; background:#fff; padding:2px;" title="QR للتحقق السريع عند الطباعة" />
             </div>` : ""}
-            ${imgs.length ? `<div style="margin-top:8px; display:grid; grid-template-columns:repeat(auto-fill, minmax(115px, 1fr)); gap:6px;">${imgs.map(src => `<img src="${src}" alt="Evidence" onerror="this.style.display='none'" onclick="window.open(this.src,'_blank')" style="width:100%; height:115px; object-fit:cover; border-radius:10px; border:1px solid rgba(250,204,21,0.45); cursor:zoom-in;" />`).join("")}</div>` : ""}
+            <div style="margin-top:8px; display:grid; grid-template-columns:repeat(auto-fill, minmax(115px, 1fr)); gap:6px;">
+              ${imgs.map(src => `<img src="${src}" alt="Evidence" onerror="if(!this.dataset.triedRoot && this.src.includes('/images/')){this.dataset.triedRoot='1';this.src=this.src.replace('/images/','/');}else{this.style.display='none';}" onclick="window.open(this.src,'_blank')" style="width:100%; height:115px; object-fit:cover; border-radius:10px; border:1px solid rgba(250,204,21,0.45); cursor:zoom-in;" />`).join("")}
+            </div>
           </div>
         </article>`;
       }).join("");
     }
-
     window.openEvModal = function (num) {
       activeCritNum = num;
       const item = CRITERIA_DATA.find(x => x.num === num);
